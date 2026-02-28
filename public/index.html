@@ -1,45 +1,101 @@
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="en">
 
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Smart Notes → Quiz Generator</title>
-    <link rel="stylesheet" href="/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Architect AI | Master Your Finals</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap"
+        rel="stylesheet">
 </head>
 
 <body>
 
-    <div class="container">
-
-        <h1>📘 Smart Notes → Quiz Generator</h1>
-        <p class="subtitle">Upload notes and instantly generate structured quizzes.</p>
-
-        <form id="form" class="card">
-            <div class="form-group">
-                <label>Upload PDF</label>
-                <input type="file" id="file" />
-            </div>
-
-            <div class="form-group">
-                <label>Or Paste Notes</label>
-                <textarea id="text" placeholder="Paste class notes here..."></textarea>
-            </div>
-
-            <div class="form-group inline">
-                <div>
-                    <label>Questions</label>
-                    <input type="number" id="numQuestions" value="20" min="10" />
-                </div>
-                <button type="submit">Generate Quiz 🚀</button>
-            </div>
-        </form>
-
-        <div id="results"></div>
-
+    <div class="mesh-container">
+        <div class="mesh-ball ball-1"></div>
+        <div class="mesh-ball ball-2"></div>
     </div>
 
-    <script src="/app.js"></script>
+    <section class="hero">
+        <div class="hero-left">
+            <div class="badge">V2.0 IS LIVE ✨</div>
+            <h1>Stop reading. <br><span class="gradient-text">Start Mastering.</span></h1>
+            <p>The ultimate study hack. Turn messy lecture notes into deep-learning quizzes. Designed for students who
+                value their time.</p>
+            <div class="hero-btns">
+                <button class="cta"
+                    onclick="document.getElementById('form-section').scrollIntoView({behavior: 'smooth'})">Get Started —
+                    It's Free</button>
+            </div>
+        </div>
+
+        <div class="hero-right">
+            <div class="stat-card">
+                <div class="icon">📝</div>
+                <div>
+                    <h2>20+</h2>
+                    <span>Custom Questions</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">🔥</div>
+                <div>
+                    <h2>85%</h2>
+                    <span>Knowledge Retained</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">🎓</div>
+                <div>
+                    <h2>A+</h2>
+                    <span>Exam Ready</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">⚡</div>
+                <div>
+                    <h2>&lt; 2 Mins</h2>
+                    <span>Instant Generation</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-section" id="form-section">
+        <div class="form-wrapper">
+            <form id="form" class="glass-form">
+                <div class="upload-area" id="dropzone">
+                    <label for="file" class="upload-label">
+                        <div class="pulse-icon">📂</div>
+                        <h3>Upload Lecture PDF</h3>
+                        <p>Drag & drop or <span class="browse">browse files</span></p>
+                        <input type="file" id="file" name="file" hidden />
+                    </label>
+                </div>
+
+                <div class="input-divider"><span>OR PASTE TEXT</span></div>
+
+                <textarea id="text" name="text"
+                    placeholder="Paste your transcripts, obsidian notes, or raw research here..."></textarea>
+
+                <div class="form-controls">
+                    <div class="counter-box">
+                        <label>Questions</label>
+                        <input type="number" id="numQuestions" value="20" min="20" />
+                    </div>
+                    <button type="submit" class="build-btn">
+                        Generate Mastery Quiz
+                    </button>
+                </div>
+            </form>
+
+            <div id="results" class="results-container" style="margin-top: 40px;"></div>
+
+        </div>
+    </section>
+
+    <script src="app.js"></script>
 </body>
 
 </html>

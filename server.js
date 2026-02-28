@@ -77,7 +77,7 @@ ${trimmedText}
                 contents: [{ parts: [{ text: prompt }] }]
             },
             {
-                timeout: 30000
+                timeout: 120000
             }
         )
 

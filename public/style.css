@@ -1,88 +1,271 @@
+:root {
+    --bg: #030303;
+    --accent: #6366f1;
+    /* Indigo Blue */
+    --accent-light: #a5b4fc;
+    --glass: rgba(255, 255, 255, 0.03);
+    --border: rgba(255, 255, 255, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
 body {
-    font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(135deg, #1e3c72, #2a5298);
     margin: 0;
-    padding: 0;
-    color: #333;
+    background: var(--bg);
+    color: white;
+    overflow-x: hidden;
 }
 
-.container {
-    max-width: 900px;
-    margin: 40px auto;
-    background: #f9fafc;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+/* Animated Mesh Background */
+.mesh-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    filter: blur(100px);
 }
 
-h1 {
-    text-align: center;
-    margin-bottom: 5px;
+.mesh-ball {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.15;
 }
 
-.subtitle {
-    text-align: center;
-    margin-bottom: 25px;
-    color: #555;
+.ball-1 {
+    width: 400px;
+    height: 400px;
+    background: var(--accent);
+    top: -10%;
+    left: -5%;
+    animation: float 10s infinite alternate;
 }
 
-.card {
-    background: white;
-    padding: 20px;
-    border-radius: 10px;
-    margin-bottom: 30px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+.ball-2 {
+    width: 300px;
+    height: 300px;
+    background: #ec4899;
+    bottom: 10%;
+    right: 10%;
+    animation: float 15s infinite alternate-reverse;
 }
 
-.form-group {
-    margin-bottom: 20px;
+@keyframes float {
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(50px, 50px);
+    }
 }
 
-.form-group.inline {
+/* HERO SECTION */
+.hero {
     display: flex;
-    justify-content: space-between;
+    padding: 140px 10% 80px 10%;
+    align-items: center;
+    gap: 80px;
+}
+
+.badge {
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    color: var(--accent-light);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-block;
+    margin-bottom: 24px;
+}
+
+.hero-left h1 {
+    font-size: 72px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -3px;
+    margin: 0 0 24px 0;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, #6366f1, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-left p {
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.5);
+    line-height: 1.6;
+    max-width: 500px;
+    margin-bottom: 40px;
+}
+
+.cta {
+    background: white;
+    color: black;
+    padding: 18px 40px;
+    border-radius: 16px;
+    font-weight: 700;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.cta:hover {
+    transform: scale(1.05) translateY(-5px);
+    box-shadow: 0 20px 40px rgba(255, 255, 255, 0.1);
+}
+
+/* STAT CARDS */
+.hero-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.stat-card {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    padding: 24px;
+    border-radius: 24px;
+    display: flex;
     align-items: center;
     gap: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.stat-card .icon {
+    font-size: 32px;
+}
+
+.stat-card h2 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.stat-card span {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* FORM SECTION */
+.form-section {
+    padding: 100px 10%;
+    display: flex;
+    justify-content: center;
+}
+
+.form-wrapper {
+    width: 100%;
+    max-width: 850px;
+    position: relative;
+}
+
+.glass-form {
+    background: rgba(255, 255, 255, 0.01);
+    border: 1px solid var(--border);
+    padding: 40px;
+    border-radius: 40px;
+    backdrop-filter: blur(30px);
+}
+
+.upload-area {
+    border: 2px dashed rgba(255, 255, 255, 0.1);
+    border-radius: 30px;
+    padding: 60px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.upload-area:hover {
+    border-color: var(--accent);
+    background: rgba(99, 102, 241, 0.05);
+}
+
+.pulse-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.browse {
+    color: var(--accent-light);
+    text-decoration: underline;
+}
+
+.input-divider {
+    text-align: center;
+    margin: 30px 0;
+    font-size: 12px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.2);
+    letter-spacing: 2px;
 }
 
 textarea {
     width: 100%;
-    height: 120px;
-    padding: 10px;
-    border-radius: 8px;
-    border: 1px solid #ccc;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+    color: white;
+    font-size: 16px;
+    height: 180px;
+    resize: none;
+    margin-bottom: 30px;
 }
 
-input[type="file"],
-input[type="number"] {
-    padding: 8px;
-    border-radius: 8px;
-    border: 1px solid #ccc;
+.form-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-button {
-    background: #2a5298;
+.counter-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.counter-box label {
+    font-size: 12px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.counter-box input {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    color: white;
+    padding: 12px;
+    border-radius: 12px;
+    width: 100px;
+    font-weight: 700;
+}
+
+.build-btn {
+    background: linear-gradient(135deg, #6366f1, #ec4899);
     color: white;
     border: none;
-    padding: 10px 20px;
-    border-radius: 8px;
+    padding: 20px 40px;
+    border-radius: 20px;
+    font-weight: 800;
     cursor: pointer;
-    font-weight: bold;
+    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
     transition: 0.3s;
 }
 
-button:hover {
-    background: #1e3c72;
-}
-
-.question {
-    background: white;
-    padding: 15px;
-    border-radius: 10px;
-    margin-bottom: 15px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-}
-
-h3 {
-    margin-top: 30px;
+.build-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(99, 102, 241, 0.5);
 }
