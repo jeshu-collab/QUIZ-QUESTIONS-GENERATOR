@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Smart Notes → Quiz Generator</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>📘 Smart Notes → Quiz Generator</h1>
+        <p class="subtitle">Upload notes and instantly generate structured quizzes.</p>
+
+        <form id="form" class="card">
+            <div class="form-group">
+                <label>Upload PDF</label>
+                <input type="file" id="file" />
+            </div>
+
+            <div class="form-group">
+                <label>Or Paste Notes</label>
+                <textarea id="text" placeholder="Paste class notes here..."></textarea>
+            </div>
+
+            <div class="form-group inline">
+                <div>
+                    <label>Questions</label>
+                    <input type="number" id="numQuestions" value="20" min="10" />
+                </div>
+                <button type="submit">Generate Quiz 🚀</button>
+            </div>
+        </form>
+
+        <div id="results"></div>
+
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+
+</html>
